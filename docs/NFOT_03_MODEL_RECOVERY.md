@@ -95,7 +95,7 @@ This is **not** evidence that the expanded design will work with real participan
 Run from the repository root:
 
 ```bash
-python -m unittest tests.test_nfot_model_recovery -v
+python -m unittest discover -s tests -p 'test_nfot_model_recovery.py' -v
 python src/nfot_model_recovery.py --design compare --repetitions 500
 ```
 

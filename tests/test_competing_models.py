@@ -1,5 +1,17 @@
+import sys
 import unittest
-from competing_models import HIGH_SPREAD, LOW_SPREAD, expected_memory_retention, expected_timing_kernel, policy_contrasts
+from pathlib import Path
+
+# Make the src/ module importable when unittest discovery starts at repo root.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from competing_models import (
+    HIGH_SPREAD,
+    LOW_SPREAD,
+    expected_memory_retention,
+    expected_timing_kernel,
+    policy_contrasts,
+)
 
 
 class CompetingModelTests(unittest.TestCase):

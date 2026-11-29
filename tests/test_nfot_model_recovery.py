@@ -1,6 +1,10 @@
+import sys
 import unittest
+from pathlib import Path
 
-from src.nfot_model_recovery import (
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from nfot_model_recovery import (
     build_design,
     fit_candidate_models,
     simulate_recovery,

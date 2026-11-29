@@ -9,6 +9,8 @@ This directory contains the active research record for NFOT v6 and its associate
 3. [Evidence ledger](EVIDENCE_LEDGER.md) — evidence categories and claim traceability.
 4. [Data dictionary](DATA_DICTIONARY.md) — variables and event definitions.
 5. [Validation pipeline](VALIDATION_PIPELINE.md) — reproducibility and validation workflow.
+6. [NFOT-01 quantitative specification](NFOT_01_QUANTITATIVE_SPECIFICATION.md) — quantitative model and identifiability gate.
+7. [NFOT-02 theory-source trace](NFOT_02_THEORY_SOURCE_TRACE.md) — source audit of the distinctive-prediction gap.
 
 ## Historical analysis and provenance
 
@@ -19,6 +21,8 @@ This directory contains the active research record for NFOT v6 and its associate
 - [V6 validation report](V6_VALIDATION_REPORT.md)
 - [V6 release-candidate report](V6_RELEASE_CANDIDATE_REPORT.md)
 - [Theory review](V6_THEORY_REVIEW.md)
+- [Competing-models and novelty review](COMPETING_MODELS_AND_NOVELTY_REVIEW.md)
+- [Competing-model identifiability milestone](COMPETING_MODEL_IDENTIFIABILITY_MILESTONE.md)
 
 ## Protocols and prospective work
 

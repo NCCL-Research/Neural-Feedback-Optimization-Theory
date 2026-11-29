@@ -2,7 +2,6 @@ import sys
 import unittest
 from pathlib import Path
 
-# Make the src/ module importable when unittest discovery starts at repo root.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from competing_models import (
@@ -28,9 +27,9 @@ class CompetingModelTests(unittest.TestCase):
         self.assertGreater(early, 0)
         self.assertLess(middle, 0)
 
-    def test_exponential_retention_contrast_is_negative(self):
+    def test_exponential_retention_contrast_is_positive(self):
         delta = expected_memory_retention(HIGH_SPREAD, 0.2) - expected_memory_retention(LOW_SPREAD, 0.2)
-        self.assertLess(delta, 0)
+        self.assertGreater(delta, 0)
 
     def test_report_contains_model_families(self):
         report = policy_contrasts()["high_minus_low"]

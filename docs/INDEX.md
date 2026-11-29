@@ -11,6 +11,7 @@ This directory contains the active research record for NFOT v6 and its associate
 5. [Validation pipeline](VALIDATION_PIPELINE.md) — reproducibility and validation workflow.
 6. [NFOT-01 quantitative specification](NFOT_01_QUANTITATIVE_SPECIFICATION.md) — quantitative model and identifiability gate.
 7. [NFOT-02 theory-source trace](NFOT_02_THEORY_SOURCE_TRACE.md) — source audit of the distinctive-prediction gap.
+8. [NFOT-03 model recovery](NFOT_03_MODEL_RECOVERY.md) — synthetic model-recovery experiment.
 
 ## Historical analysis and provenance
 

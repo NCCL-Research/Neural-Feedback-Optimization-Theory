@@ -35,7 +35,7 @@ S_M(p;\lambda)=\mathbb{E}_{D\sim p}[\exp(-\lambda D)],
 \qquad \lambda\geq 0.
 \]
 
-This is a deliberately simple monotone retention proxy. For any positive \(\lambda\), the more dispersed two-point policy has a lower expected score here because the exponential is convex. This does not establish that real recall follows this function; it shows how a non-linear interval-to-retention mapping can create a policy contrast even when mean delay is identical.
+This is a deliberately simple monotone retention proxy. For any positive \(\lambda\), the more dispersed two-point policy has a **higher** expected score under this particular function: \(e^{-\lambda D}\) is convex, so Jensen's inequality gives \(\mathbb{E}[e^{-\lambda D}]\geq e^{-\lambda\mathbb{E}[D]}\). This does not establish that real recall follows this function. It demonstrates that a conventional monotone memory-decay account can produce a high-spread benefit under a matched mean, because the benefit from the shorter delay outweighs the cost from the longer delay in this mathematical model.
 
 ### 3. Temporal-uncertainty / expectancy account
 
@@ -49,7 +49,7 @@ The proposed policies differ by 2.24 s² in this cost. This is only a proxy for 
 
 ## Executable result
 
-The file src/competing_models.py calculates the policy expectations over transparent sensitivity grids. It deliberately reports latent scores, not recall probabilities, because no empirical link function or parameter estimates are available. tests/test_competing_models.py checks equal means, unequal variances, sign reversal in the timing-kernel family, and the monotone retention contrast.
+The file src/competing_models.py calculates the policy expectations over transparent sensitivity grids. It deliberately reports latent scores, not recall probabilities, because no empirical link function or parameter estimates are available. tests/test_competing_models.py checks equal means, unequal variances, sign reversal in the timing-kernel family, and the convexity-based retention contrast.
 
 Run:
 

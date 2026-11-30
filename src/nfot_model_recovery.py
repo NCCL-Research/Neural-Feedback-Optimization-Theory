@@ -222,8 +222,12 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=20261129)
     parser.add_argument("--design", choices=("current", "expanded", "compare"),
                         default="compare")
+    parser.add_argument("--robustness", action="store_true",
+                        help="run NFOT-04 parameter and misspecification scenarios")
     args = parser.parse_args()
-    if args.design == "compare":
+    if args.robustness:
+        result = simulate_robustness(args.repetitions, args.seed)
+    elif args.design == "compare":
         result = compare_designs(args.repetitions, args.noise_sd, args.seed)
     else:
         result = simulate_recovery(args.design, args.repetitions,

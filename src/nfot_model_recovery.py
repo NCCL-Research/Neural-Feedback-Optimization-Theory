@@ -229,3 +229,115 @@ if __name__ == "__main__":
         result = simulate_recovery(args.design, args.repetitions,
                                    args.noise_sd, args.seed)
     print(json.dumps(result, indent=2, sort_keys=True))
+
+
+def _scenario_feature(kind: str, row: dict, rows: list[dict], parameters: dict) -> float:
+    """Generate one outcome feature under an explicit robustness scenario."""
+    delay = row["delay_s"]
+    max_variance = max(r["policy_variance_s2"] for r in rows) or 1.0
+    if kind == "timing":
+        optimum = parameters["optimum_s"]
+        width = parameters["width_s"]
+        return math.exp(-0.5 * ((delay - optimum) / width) ** 2)
+    if kind == "memory":
+        return math.exp(-parameters["decay_rate_per_s"] * delay)
+    if kind == "hybrid":
+        timing_weight = parameters["timing_weight"]
+        timing = math.exp(
+            -0.5 * ((delay - parameters["optimum_s"]) / parameters["width_s"]) ** 2
+        )
+        memory = math.exp(-parameters["decay_rate_per_s"] * delay)
+        return timing_weight * timing + (1.0 - timing_weight) * memory
+    raise ValueError(f"unknown scenario generator: {kind}")
+
+
+ROBUSTNESS_SCENARIOS = (
+    {"name": "timing_optimum_1.0", "kind": "timing",
+     "parameters": {"optimum_s": 1.0, "width_s": 0.7}, "noise_sd": 0.5},
+    {"name": "timing_optimum_3.0", "kind": "timing",
+     "parameters": {"optimum_s": 3.0, "width_s": 0.7}, "noise_sd": 0.5},
+    {"name": "timing_narrow", "kind": "timing",
+     "parameters": {"optimum_s": 2.0, "width_s": 0.4}, "noise_sd": 0.5},
+    {"name": "timing_broad", "kind": "timing",
+     "parameters": {"optimum_s": 2.0, "width_s": 1.5}, "noise_sd": 0.5},
+    {"name": "memory_fast", "kind": "memory",
+     "parameters": {"decay_rate_per_s": 0.2}, "noise_sd": 0.5},
+    {"name": "memory_slow", "kind": "memory",
+     "parameters": {"decay_rate_per_s": 0.75}, "noise_sd": 0.5},
+    {"name": "timing_low_noise", "kind": "timing",
+     "parameters": {"optimum_s": 2.0, "width_s": 0.7}, "noise_sd": 0.25},
+    {"name": "timing_high_noise", "kind": "timing",
+     "parameters": {"optimum_s": 2.0, "width_s": 0.7}, "noise_sd": 1.0},
+    {"name": "memory_high_noise", "kind": "memory",
+     "parameters": {"decay_rate_per_s": 0.35}, "noise_sd": 1.0},
+    {"name": "hybrid_25pct_timing", "kind": "hybrid",
+     "parameters": {"timing_weight": 0.25, "optimum_s": 2.0,
+                    "width_s": 0.7, "decay_rate_per_s": 0.35}, "noise_sd": 0.5},
+    {"name": "hybrid_50pct_timing", "kind": "hybrid",
+     "parameters": {"timing_weight": 0.50, "optimum_s": 2.0,
+                    "width_s": 0.7, "decay_rate_per_s": 0.35}, "noise_sd": 0.5},
+    {"name": "hybrid_75pct_timing", "kind": "hybrid",
+     "parameters": {"timing_weight": 0.75, "optimum_s": 2.0,
+                    "width_s": 0.7, "decay_rate_per_s": 0.35}, "noise_sd": 0.5},
+)
+
+
+def simulate_robustness(repetitions: int = 50, seed: int = 20261130) -> dict:
+    """Run parameter-stress and omitted-hybrid scenarios for both designs.
+
+    Hybrid scenarios are deliberately outside the three fitted candidate
+    families. Their selected labels are forced-choice approximations, not
+    recovery of the true hybrid generator.
+    """
+    if repetitions < 1:
+        raise ValueError("repetitions must be positive")
+    results = {}
+    for design_index, design in enumerate(("current", "expanded")):
+        rows = build_design(design)
+        design_results = {}
+        for scenario_index, scenario in enumerate(ROBUSTNESS_SCENARIOS):
+            rng = random.Random(seed + design_index * 100_000 + scenario_index)
+            counts = {name: 0 for name in MODEL_NAMES}
+            for _ in range(repetitions):
+                features = [
+                    _scenario_feature(
+                        scenario["kind"], row, rows, scenario["parameters"]
+                    )
+                    for row in rows
+                ]
+                outcomes = [
+                    feature + rng.gauss(0.0, scenario["noise_sd"])
+                    for feature in features
+                ]
+                selected = fit_candidate_models(rows, outcomes)["selected"]
+                counts[selected] += 1
+            design_results[scenario["name"]] = {
+                "generating_kind": scenario["kind"],
+                "generating_parameters": scenario["parameters"],
+                "noise_sd": scenario["noise_sd"],
+                "selected_counts": counts,
+                "selected_proportions": {
+                    name: counts[name] / repetitions for name in MODEL_NAMES
+                },
+                "interpretation": (
+                    "Forced-choice approximation among the three fitted candidates; "
+                    "the hybrid generator is omitted from that candidate set."
+                    if scenario["kind"] == "hybrid"
+                    else "Parameter/noise stress result conditional on this synthetic generator."
+                ),
+            }
+        results[design] = {
+            "n_trials_per_replicate": len(rows),
+            "scenarios": design_results,
+        }
+    return {
+        "repetitions_per_scenario": repetitions,
+        "seed": seed,
+        "candidate_models": list(MODEL_NAMES),
+        "results": results,
+        "scientific_boundary": (
+            "All results are synthetic. Hybrid scenarios are intentionally "
+            "misspecified relative to the fitted candidate set; selection does "
+            "not identify the hybrid mechanism or establish any biological process."
+        ),
+    }

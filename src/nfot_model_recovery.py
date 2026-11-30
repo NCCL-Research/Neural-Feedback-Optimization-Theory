@@ -138,7 +138,6 @@ def fit_candidate_models(rows: list[dict], outcomes: list[float]) -> dict:
 
 
 def _generating_feature(model: str, row: dict, rows: list[dict]) -> float:
-    max_variance = max(r["policy_variance_s2"] for r in rows) or 1.0
     delay = row["delay_s"]
     if model == "timing":
         return math.exp(-0.5 * ((delay - 2.0) / 0.7) ** 2)

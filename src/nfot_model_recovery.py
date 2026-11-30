@@ -215,24 +215,6 @@ def compare_designs(repetitions: int = 200, noise_sd: float = 0.5,
     }
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repetitions", type=int, default=200)
-    parser.add_argument("--noise-sd", type=float, default=0.5)
-    parser.add_argument("--seed", type=int, default=20261129)
-    parser.add_argument("--design", choices=("current", "expanded", "compare"),
-                        default="compare")
-    parser.add_argument("--robustness", action="store_true",
-                        help="run NFOT-04 parameter and misspecification scenarios")
-    args = parser.parse_args()
-    if args.robustness:
-        result = simulate_robustness(args.repetitions, args.seed)
-    elif args.design == "compare":
-        result = compare_designs(args.repetitions, args.noise_sd, args.seed)
-    else:
-        result = simulate_recovery(args.design, args.repetitions,
-                                   args.noise_sd, args.seed)
-    print(json.dumps(result, indent=2, sort_keys=True))
 
 
 def _scenario_feature(kind: str, row: dict, rows: list[dict], parameters: dict) -> float:
@@ -345,3 +327,22 @@ def simulate_robustness(repetitions: int = 50, seed: int = 20261130) -> dict:
             "not identify the hybrid mechanism or establish any biological process."
         ),
     }
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repetitions", type=int, default=200)
+    parser.add_argument("--noise-sd", type=float, default=0.5)
+    parser.add_argument("--seed", type=int, default=20261129)
+    parser.add_argument("--design", choices=("current", "expanded", "compare"),
+                        default="compare")
+    parser.add_argument("--robustness", action="store_true",
+                        help="run NFOT-04 parameter and misspecification scenarios")
+    args = parser.parse_args()
+    if args.robustness:
+        result = simulate_robustness(args.repetitions, args.seed)
+    elif args.design == "compare":
+        result = compare_designs(args.repetitions, args.noise_sd, args.seed)
+    else:
+        result = simulate_recovery(args.design, args.repetitions,
+                                   args.noise_sd, args.seed)
+    print(json.dumps(result, indent=2, sort_keys=True))

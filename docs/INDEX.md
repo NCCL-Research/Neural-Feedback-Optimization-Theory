@@ -12,6 +12,7 @@ This directory contains the active research record for NFOT v6 and its associate
 6. [NFOT-01 quantitative specification](NFOT_01_QUANTITATIVE_SPECIFICATION.md) — quantitative model and identifiability gate.
 7. [NFOT-02 theory-source trace](NFOT_02_THEORY_SOURCE_TRACE.md) — source audit of the distinctive-prediction gap.
 8. [NFOT-03 model recovery](NFOT_03_MODEL_RECOVERY.md) — synthetic model-recovery experiment.
+9. [NFOT-04 robustness and misspecification](NFOT_04_ROBUSTNESS_AND_MISSPECIFICATION.md) — parameter/noise stress tests and omitted-hybrid forced-choice audit.
 
 ## Historical analysis and provenance
 

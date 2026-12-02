@@ -142,7 +142,7 @@ Participants may infer the delay distribution. If expectancy differs between pol
 
 ### Carryover and history dependence
 
-Record the full preceding delay sequence. Prespecify whether the policy is assigned between participants or by period. If period assignment is used, include sequence and period effects and perform a sensitivity analysis for prior-delay history. Do not treat alternating low/high draws as independent if previous delays may alter expectation or behaviour.
+Record the full preceding delay sequence and recall-clock assignments. A prior recall test may change later strategies or memory through retrieval practice, even when each cue is tested only once. Prespecify whether the policy is assigned between participants or by period. If period assignment is used, include sequence and period effects and perform sensitivity analyses for prior-delay and prior-clock history. Keep cue identities non-repeating across tests where feasible. Do not treat alternating low/high draws or successive recall episodes as independent if prior events may alter expectation or behaviour.
 
 ### Feedback content and task difficulty
 

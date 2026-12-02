@@ -1,0 +1,40 @@
+{
+  "audit": "NFOT feedback-delay / flash-count identifiability",
+  "status": "PERFECT_LINEAR_ALIASING",
+  "input": {
+    "path": "data/historical_bigp3bci/pooled_trials_full (1).csv",
+    "git_blob_sha": "d627e53ebae7c6e448f6b7198c4ca7e5afd93183",
+    "rows": 444,
+    "participants": 15
+  },
+  "observed_relation": {
+    "equation": "L_s = 0.125 * n_flashes",
+    "intercept_seconds": 0,
+    "slope_seconds_per_flash": 0.125,
+    "max_absolute_residual_seconds": 0,
+    "r_squared": 1,
+    "unique_L_values": 90,
+    "unique_flash_count_values": 90
+  },
+  "design_identifiability": {
+    "rank_intercept_delay_flash_count": 2,
+    "expected_rank": 3,
+    "rank_delay_flash_count": 1,
+    "expected_predictor_rank": 2,
+    "within_participant_predictor_rank": 1,
+    "expected_within_participant_rank": 2,
+    "delay_and_flash_count_separately_estimable": false
+  },
+  "within_participant_check": {
+    "all_15_participants_have_slope_seconds_per_flash": 0.125,
+    "minimum_subject_slope": 0.125,
+    "maximum_subject_slope": 0.125,
+    "maximum_subject_affine_residual_seconds": 0
+  },
+  "interpretation": "The historical derived table cannot estimate separate associations for feedback delay and flash count because the predictors are algebraically aliased. This does not show that feedback timing has no effect; it shows that the dataset cannot distinguish that effect from flash-count variation.",
+  "limitations": [
+    "Derived table only; raw EDF and event provenance not revalidated by this audit.",
+    "No causal effect is estimated.",
+    "No neural or P300 mechanism is tested."
+  ]
+}

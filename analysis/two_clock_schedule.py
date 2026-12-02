@@ -47,9 +47,13 @@ def build_schedule(
     rng.shuffle(clocks)
 
     low, high = POLICY_DELAYS[policy]
+    delays = [low] * (n_episodes // 2) + [high] * (n_episodes // 2)
+    if n_episodes % 2:
+        delays.append(rng.choice((low, high)))
+    rng.shuffle(delays)
+
     rows: list[dict[str, float | int | str]] = []
-    for index, clock in enumerate(clocks):
-        delay = rng.choice((low, high))
+    for index, (clock, delay) in enumerate(zip(clocks, delays)):
         commit = index * episode_interval_s
         feedback_on = commit + delay
         feedback_off = feedback_on + feedback_duration_s

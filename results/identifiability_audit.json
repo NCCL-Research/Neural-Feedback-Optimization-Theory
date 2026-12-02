@@ -36,5 +36,17 @@
     "Derived table only; raw EDF and event provenance not revalidated by this audit.",
     "No causal effect is estimated.",
     "No neural or P300 mechanism is tested."
-  ]
+  ],
+  "extraction_provenance": {
+    "source_file": "src/vampirebci/nfot_final.py",
+    "observed_logic": [
+      "Count StimulusBegin rising edges between the previous feedback marker and the current DisplayResults rising edge.",
+      "Set t0 to the first counted StimulusBegin edge.",
+      "Compute L_s as (tfb_index - t0_index) / sampling_frequency.",
+      "Store n_flashes as the number of those same StimulusBegin rising edges."
+    ],
+    "interpretation": "L_s and n_flashes are constructed from the same event sequence. The exact 0.125-second-per-flash relationship is therefore mechanically coupled in this extraction, not an independently varying timing exposure.",
+    "estimand_warning": "The historical L_s interval begins at the first stimulus/flash event and ends at the feedback marker. It is not a separately measured response-to-feedback waiting interval. A prospective protocol targeting response-to-feedback delay must timestamp response/commitment and feedback presentation independently.",
+    "unverified": "Physical display onset, event-channel sampling semantics, and biological feedback timing are not validated by this source-code inspection."
+  }
 }

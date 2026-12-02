@@ -39,6 +39,15 @@ def build_schedule(
         raise ValueError("episode interval must be positive and feedback duration nonnegative")
     if feedback_anchor_s <= 0 or commitment_anchor_s <= 0:
         raise ValueError("recall anchor intervals must be positive")
+    latest_test_after_commit = max(
+        max(POLICY_DELAYS[policy]) + feedback_duration_s + feedback_anchor_s,
+        commitment_anchor_s,
+    )
+    if episode_interval_s <= latest_test_after_commit:
+        raise ValueError(
+            "episode interval must exceed the latest possible recall-test time "
+            "to avoid overlapping episodes"
+        )
 
     rng = random.Random(seed)
     clocks = ["feedback"] * (n_episodes // 2) + ["commitment"] * (n_episodes // 2)

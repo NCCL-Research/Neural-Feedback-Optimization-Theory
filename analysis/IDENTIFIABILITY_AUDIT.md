@@ -20,3 +20,13 @@ variation needed to distinguish the two explanations.
 The input table is derived data. This audit does not validate the original
 event markers, reconstruct EEG, establish causality, or test a neural
 mechanism.
+
+## Extraction-code interpretation
+
+The repository's historical extractor, `src/vampirebci/nfot_final.py`, constructs both quantities from the same `StimulusBegin` rising-edge sequence. It counts the edges between the previous feedback marker and the current `DisplayResults` rising edge, sets `t0` to the first counted edge, and computes `L = (tfb - t0) / fs`.
+
+Therefore, the observed exact relation is not merely an external covariate correlation: the duration and flash count share their event source and construction. In this dataset, the 125 ms-per-flash relation leaves no independent variation with which to estimate a feedback-timing contribution separately.
+
+This also means the historical `L_s` interval begins at the first stimulus/flash event and ends at the feedback marker. It is not, on the extractor's own event definitions, a separately measured post-response waiting interval. A future experiment must timestamp the response/commitment event and feedback presentation separately if its target estimand is response-to-feedback delay.
+
+This is a source-code interpretation of the repository's extractor plus an exact check of the derived table. Physical display onset, event-channel sampling semantics, and the biological timing of feedback remain unverified.

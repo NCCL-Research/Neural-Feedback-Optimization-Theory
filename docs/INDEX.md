@@ -26,6 +26,7 @@ This directory contains the active research record for NFOT v6 and its associate
 - [V6 prospective protocol](V6_PROSPECTIVE_PROTOCOL.md)
 - [PTSP protocol](PTSP_PROTOCOL_2026-11-03.md)
 - [PTSP preregistration draft](PTSP_PREREG_DRAFT.md)
+- [Two-clock randomized recall design](TWO_CLOCK_EXPERIMENT_DESIGN.md) — factorial estimands, event schedules, allocation, confounds, and simulation requirements.
 - [Pilot report](PILOT_REPORT.md)
 - [Hypotheses](HYPOTHESES.md)
 

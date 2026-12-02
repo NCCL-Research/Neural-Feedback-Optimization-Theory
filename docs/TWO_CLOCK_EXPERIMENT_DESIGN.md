@@ -61,12 +61,12 @@ The historical WBG, `L = t_fb - t0`, is a different interval from the manipulate
 
 For illustration only, assume a 0.5-second feedback display and that achieved delay equals the programmed delay exactly. Let commitment occur at time 0.
 
-| Policy draw | Feedback onset | Feedback offset | F-clock test | C-clock test |
+| Policy draw | Feedback onset | Feedback offset | F-clock test | C-clock test | C-clock post-feedback interval |
 |---|---:|---:|---:|---:|
-| Low: 1.9 s | 1.9 s | 2.4 s | 22.4 s | 22.5 s |
-| Low: 2.1 s | 2.1 s | 2.6 s | 22.6 s | 22.5 s |
-| High: 0.5 s | 0.5 s | 1.0 s | 21.0 s | 22.5 s |
-| High: 3.5 s | 3.5 s | 4.0 s | 24.0 s | 22.5 s |
+| Low: 1.9 s | 1.9 s | 2.4 s | 22.4 s | 22.5 s | 20.1 s |
+| Low: 2.1 s | 2.1 s | 2.6 s | 22.6 s | 22.5 s | 19.9 s |
+| High: 0.5 s | 0.5 s | 1.0 s | 21.0 s | 22.5 s | 21.5 s |
+| High: 3.5 s | 3.5 s | 4.0 s | 24.0 s | 22.5 s | 18.5 s |
 
 Thus, the two clocks do not hold every elapsed interval constant:
 

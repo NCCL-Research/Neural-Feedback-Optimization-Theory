@@ -37,11 +37,13 @@ class TwoClockScheduleTests(unittest.TestCase):
                     row["commitment_to_test_s"], 22.5
                 )
 
-    def test_rejects_unknown_policy_and_too_few_episodes(self):
+    def test_rejects_unknown_policy_too_few_episodes_and_overlap(self):
         with self.assertRaises(ValueError):
             build_schedule(policy="medium")
         with self.assertRaises(ValueError):
             build_schedule(policy="low", n_episodes=1)
+        with self.assertRaises(ValueError):
+            build_schedule(policy="high", n_episodes=12, episode_interval_s=20.0)
 
 
 if __name__ == "__main__":

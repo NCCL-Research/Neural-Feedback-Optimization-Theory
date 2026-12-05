@@ -43,14 +43,13 @@ Do not describe NFOT as a demonstrated breakthrough. Preserve the distinction be
 | `manuscript/` | Current v6 working manuscript |
 | `docs/` | Research status, methods, hypotheses, audits, protocols, and evidence ledger |
 | `analysis/` | Analysis and audit scripts |
-| `data/` | Historical derived data, source exports, and prototype trial data |
+| `data/` | Historical derived data and prototype trial data |
 | `src/` | Reusable project code, including VampireBCI integration code |
 | `demos/` | Interactive timing demonstration |
 | `formal/` | Lean formalization and verification notes |
 | `tests/` | Automated checks |
 | `research/` | Research source notes |
 | `publications/` | Released manuscript/preprint artifacts |
-| `archive/unreviewed_v7_material/` | V7-labelled working material retained for review; not the canonical manuscript |
 
 See [docs/INDEX.md](docs/INDEX.md) for the document map and [data/README.md](data/README.md) for data-handling notes.
 

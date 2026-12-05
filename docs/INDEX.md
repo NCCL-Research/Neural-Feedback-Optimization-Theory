@@ -31,6 +31,6 @@ This directory contains the active research record for NFOT v6 and its associate
 - [Pilot report](PILOT_REPORT.md)
 - [Hypotheses](HYPOTHESES.md)
 
-## Versioning note
+## Versioning
 
-The v6 manuscript is the current working manuscript. V7-labelled documents and the V7 manuscript found in the previous repository layout have been retained under [archive/unreviewed_v7_material](../archive/unreviewed_v7_material/) for explicit review. Their presence does not make them the canonical manuscript or establish that their claims, analyses, or status are accepted. Do not merge their claims into the active research record without reviewing and approving them.
+The v6 manuscript is the current working manuscript. Earlier versions and audit records are retained where they provide provenance or document how the project developed. Historical documents should not be treated as current claims without checking their dates, methods, and evidence status.

@@ -12,10 +12,19 @@ be statistically separated from `n_flashes`. It checks the affine relation
 and the rank of the two-predictor design both globally and after
 within-participant centring.
 
-A perfect alias means the historical table cannot estimate separate
-coefficients for delay and flash count. It does **not** show that feedback
-timing has no effect. It means the dataset does not contain the independent
-variation needed to distinguish the two explanations.
+A perfect affine alias means the historical table cannot estimate separate
+coefficients for delay and flash count in a model that includes an intercept.
+The full design matrix `[1, L_s, n_flashes]` is rank-deficient whenever
+`L_s = a + b * n_flashes` exactly, including when the intercept `a` is
+nonzero. Looking only at the rank of the two predictor columns is insufficient:
+those two columns can have rank 2 even though the full model is not identifiable.
+The audit therefore uses the full design-matrix rank for global estimability
+and the rank of within-participant-centred predictors for within-participant
+estimability.
+
+A perfect alias does **not** show that feedback timing has no effect. It means
+the dataset does not contain the independent variation needed to distinguish
+the two explanations.
 
 The input table is derived data. This audit does not validate the original
 event markers, reconstruct EEG, establish causality, or test a neural

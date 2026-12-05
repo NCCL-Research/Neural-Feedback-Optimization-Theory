@@ -10,11 +10,11 @@ NFOT investigates whether the timing and distribution of feedback in closed-loop
 
 The central construct is the **Write-Back Gap**, defined for the historical analysis as:
 
-\[
+$
 L = t_{\mathrm{fb}} - t_0
-\]
+$
 
-where \(t_0\) is the defined stimulus-onset event and \(t_{\mathrm{fb}}\) is the rising edge of the corresponding feedback-display event. This is an operational event-to-feedback interval; it should not automatically be interpreted as neural processing time or a direct biological measurement.
+where $t_0$ is the defined stimulus-onset event and $t_{\mathrm{fb}}$ is the rising edge of the corresponding feedback-display event. This is an operational event-to-feedback interval; it should not automatically be interpreted as neural processing time or a direct biological measurement.
 
 ## Research question
 

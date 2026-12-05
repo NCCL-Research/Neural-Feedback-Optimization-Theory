@@ -21,6 +21,24 @@ def test_detects_exact_delay_flash_aliasing_within_and_between_subjects():
     assert report["design_identifiability"]["separate_delay_and_flash_coefficients_estimable"] is False
 
 
+def test_detects_affine_aliasing_with_nonzero_intercept():
+    frame = pd.DataFrame({
+        "subject": ["A"] * 3 + ["B"] * 3,
+        "n_flashes": [20, 30, 40, 25, 35, 45],
+        "L_s": [3.75, 5.0, 6.25, 4.375, 5.625, 6.875],
+    })
+    report = audit_identifiability(frame)
+    assert report["status"] == "PERFECT_LINEAR_ALIASING"
+    assert report["affine_relation"]["intercept"] == pytest.approx(1.25)
+    assert report["affine_relation"]["slope"] == pytest.approx(0.125)
+    # The two predictor columns alone can have rank 2 when the intercept is
+    # nonzero; the full model matrix including its intercept is rank-deficient.
+    assert report["design_identifiability"]["rank_of_[delay_flash_count]"] == 2
+    assert report["design_identifiability"]["rank_of_[intercept_delay_flash_count]"] == 2
+    assert report["design_identifiability"]["within_participant_predictor_rank"] == 1
+    assert report["design_identifiability"]["separate_delay_and_flash_coefficients_estimable"] is False
+
+
 def test_does_not_flag_non_collinear_data():
     frame = pd.DataFrame({
         "subject": ["A"] * 3 + ["B"] * 3,

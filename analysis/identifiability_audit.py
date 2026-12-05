@@ -80,7 +80,11 @@ def audit_identifiability(
     within_design = np.column_stack([within_y, within_x])
     within_rank = int(np.linalg.matrix_rank(within_design, tol=tolerance))
     max_abs_residual = float(np.max(np.abs(residual)))
-    exact_affine_alias = max_abs_residual <= tolerance and predictor_rank < 2
+
+    # With an intercept in the model, an affine relation delay = a + b*flashes
+    # makes [1, delay, flashes] rank-deficient even when delay and flashes
+    # themselves are not proportional (a != 0).
+    exact_affine_alias = max_abs_residual <= tolerance and global_rank < 3
     within_slopes = [
         row["slope_delay_per_flash"]
         for row in within_rows
@@ -114,7 +118,7 @@ def audit_identifiability(
             "within_participant_predictor_rank": within_rank,
             "expected_within_participant_rank": 2,
             "separate_delay_and_flash_coefficients_estimable": bool(
-                predictor_rank == 2 and within_rank == 2
+                global_rank == 3 and within_rank == 2
             ),
         },
         "within_participant": {

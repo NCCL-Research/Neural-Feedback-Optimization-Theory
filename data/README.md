@@ -1,12 +1,13 @@
 # Data directory
 
-This directory separates historical derived data, small source-export artifacts, and prototype-generated trial data.
+This directory separates historical derived data from prototype-generated trial data.
 
 ## Contents
 
 - `historical_bigp3bci/` — pooled historical trial table retained from the previous `StimulusAnalysis(final)` directory. Preserve its provenance and do not treat it as raw EDF data.
-- `source_exports/` — small CSV export artifacts previously stored under `analysis/csv/`. Their current contents are preserved exactly; inspect and validate them before relying on them.
 - `prototype/` — trial-level CSV output associated with the interactive timing prototype.
+
+Two source-export CSV placeholders were removed because each contained only a blank line and no tabular data. If valid source exports are recovered, add them with their provenance and schema documented.
 
 ## Data-handling rules
 
